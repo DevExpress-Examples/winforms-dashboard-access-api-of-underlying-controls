@@ -2,9 +2,9 @@
 <Dashboard CurrencyCulture="en-US">
   <Title Text="Dashboard" />
   <DataConnections>
-    <DataConnection Name="nwindConnection" ProviderKey="Access97">
+    <DataConnection Name="nwindConnection" ProviderKey="SQLite">
       <Parameters>
-        <Parameter Name="database" Value="..\..\Data\nwind.mdb" />
+        <Parameter Name="database" Value="..\..\Data\nwind.db" />
         <Parameter Name="read only" Value="1" />
         <Parameter Name="generateConnectionHelper" Value="false" />
       </Parameters>
@@ -26,8 +26,8 @@
               <Column Name="UnitPrice" />
               <Column Name="Quantity" />
               <Column Name="Discount" />
-              <Column Name="Extended Price" />
-              <Column Name="Sales Person" />
+              <Column Name="ExtendedPrice" />
+              <Column Name="FullName" />
             </Columns>
           </Table>
           <Filters>
@@ -41,8 +41,8 @@
     <Grid ComponentName="gridDashboardItem1" Name="Grid 1" ShowCaption="false" DataSource="dataSource1">
       <InteractivityOptions MasterFilterMode="Single" />
       <DataItems>
-        <Dimension DataMember="Sales Person" UniqueName="DataItem0" />
-        <Measure DataMember="Extended Price" Name="Extended Price" UniqueName="DataItem1" />
+        <Dimension DataMember="FullName" UniqueName="DataItem0" />
+        <Measure DataMember="ExtendedPrice" Name="ExtendedPrice" UniqueName="DataItem1" />
       </DataItems>
       <GridColumns>
         <GridDimensionColumn Weight="73.770491803278688">
@@ -56,7 +56,7 @@
     </Grid>
     <Chart ComponentName="chartDashboardItem1" Name="Chart 1" ShowCaption="false" DataSource="dataSource1">
       <DataItems>
-        <Measure DataMember="Extended Price" Name="Extended Price" UniqueName="DataItem0" />
+        <Measure DataMember="ExtendedPrice" Name="ExtendedPrice" UniqueName="DataItem0" />
         <Dimension DataMember="CategoryName" UniqueName="DataItem1" />
       </DataItems>
       <Arguments>
@@ -74,7 +74,7 @@
     </Chart>
     <Pivot ComponentName="pivotDashboardItem1" Name="Pivot 1" ShowCaption="false" DataSource="dataSource1">
       <DataItems>
-        <Measure DataMember="Extended Price" UniqueName="DataItem0" />
+        <Measure DataMember="ExtendedPrice" UniqueName="DataItem0" />
         <Dimension DataMember="CategoryName" UniqueName="DataItem2" />
         <Dimension DataMember="OrderDate" UniqueName="DataItem3" />
       </DataItems>
